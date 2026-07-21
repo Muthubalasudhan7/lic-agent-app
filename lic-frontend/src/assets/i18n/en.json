@@ -1,0 +1,18 @@
+{
+  "LOGIN": {
+    "TITLE": "Welcome back",
+    "SUBTITLE": "Sign in to your Moi App account",
+    "PHONE_LABEL": "Phone Number",
+    "PHONE_PLACEHOLDER": "Enter 10-digit mobile number",
+    "PASSWORD_LABEL": "Password",
+    "PASSWORD_PLACEHOLDER": "Enter your password",
+    "FORGOT_PASSWORD": "Forgot password?",
+    "SUBMIT": "Sign In",
+    "SESSION_EXPIRED": "Your session expired. Please sign in again."
+  },
+  "VALIDATION": {
+    "PHONE_REQUIRED": "Phone number is required",
+    "PHONE_INVALID": "Enter a valid 10-digit phone number",
+    "PASSWORD_REQUIRED": "Password is required (min 4 characters)"
+  }
+}

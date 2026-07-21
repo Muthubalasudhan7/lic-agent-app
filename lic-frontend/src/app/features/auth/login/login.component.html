@@ -1,0 +1,131 @@
+<!-- src/app/features/auth/login/login.component.html -->
+<div class="login-root">
+
+  <!-- Left panel — brand illustration -->
+  <div class="brand-panel">
+    <div class="brand-content">
+      <div class="brand-logo">மொய்</div>
+      <h1 class="brand-title">Moi App</h1>
+      <p class="brand-sub">Role-based data entry platform<br>for Tamil events & functions</p>
+      <div class="brand-features">
+        <div class="feature-chip">⚡ Fast entry</div>
+        <div class="feature-chip">🔒 Role-based access</div>
+        <div class="feature-chip">📄 Tamil PDF export</div>
+        <div class="feature-chip">📊 Excel reports</div>
+      </div>
+    </div>
+    <div class="brand-wave"></div>
+  </div>
+
+  <!-- Right panel — login form -->
+  <div class="form-panel">
+
+    <!-- Language toggle -->
+    <button class="lang-toggle" type="button" (click)="toggleLang()">
+      {{ currentLang === 'en' ? 'தமிழ்' : 'English' }}
+    </button>
+
+    <div class="form-card">
+
+      <!-- Logo (mobile) -->
+      <div class="mobile-logo">மொய்</div>
+
+      <h2 class="form-title">{{ 'LOGIN.TITLE' | translate }}</h2>
+      <p class="form-subtitle">{{ 'LOGIN.SUBTITLE' | translate }}</p>
+
+      <!-- Session expired banner -->
+      <div class="alert alert-warning" *ngIf="sessionExpired">
+        ⏱ {{ 'LOGIN.SESSION_EXPIRED' | translate }}
+      </div>
+
+      <!-- Error banner -->
+      <div class="alert alert-error" *ngIf="errorMsg">
+        ⚠ {{ errorMsg }}
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+
+        <!-- Phone Number -->
+        <div class="field-group">
+          <label class="field-label" for="phone_no">
+            {{ 'LOGIN.PHONE_LABEL' | translate }}
+          </label>
+          <div class="input-wrap" [class.input-error]="phone.invalid && phone.touched">
+            <span class="input-icon">📱</span>
+            <input
+              id="phone_no"
+              type="tel"
+              inputmode="numeric"
+              maxlength="10"
+              formControlName="phone_no"
+              class="field-input"
+              [placeholder]="'LOGIN.PHONE_PLACEHOLDER' | translate"
+              autocomplete="tel"
+            />
+          </div>
+          <span class="field-error" *ngIf="phone.invalid && phone.touched">
+            <ng-container *ngIf="phone.errors?.['required']">{{ 'VALIDATION.PHONE_REQUIRED' | translate }}</ng-container>
+            <ng-container *ngIf="phone.errors?.['pattern']">{{ 'VALIDATION.PHONE_INVALID' | translate }}</ng-container>
+          </span>
+        </div>
+
+        <!-- Password -->
+        <div class="field-group">
+          <label class="field-label" for="password">
+            {{ 'LOGIN.PASSWORD_LABEL' | translate }}
+          </label>
+          <div class="input-wrap" [class.input-error]="password.invalid && password.touched">
+            <span class="input-icon">🔑</span>
+            <input
+              id="password"
+              [type]="showPassword ? 'text' : 'password'"
+              formControlName="password"
+              class="field-input"
+              [placeholder]="'LOGIN.PASSWORD_PLACEHOLDER' | translate"
+              autocomplete="current-password"
+            />
+            <button
+              type="button"
+              class="toggle-password"
+              (click)="showPassword = !showPassword"
+              [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+            >
+              {{ showPassword ? '🙈' : '👁️' }}
+            </button>
+          </div>
+          <span class="field-error" *ngIf="password.invalid && password.touched">
+            {{ 'VALIDATION.PASSWORD_REQUIRED' | translate }}
+          </span>
+        </div>
+
+        <!-- Forgot password link -->
+        <div class="forgot-row">
+          <a routerLink="/forgot-password" class="forgot-link">
+            {{ 'LOGIN.FORGOT_PASSWORD' | translate }}
+          </a>
+        </div>
+
+        <!-- Submit button -->
+        <button
+          type="submit"
+          class="btn-primary"
+          [disabled]="loading"
+        >
+          <span *ngIf="!loading">{{ 'LOGIN.SUBMIT' | translate }}</span>
+          <span *ngIf="loading" class="spinner">
+            <span class="spinner-dot"></span>
+            <span class="spinner-dot"></span>
+            <span class="spinner-dot"></span>
+          </span>
+        </button>
+
+      </form>
+
+      <p class="form-footer">
+        Moi App v2.0 &nbsp;·&nbsp; Secure login &nbsp;·&nbsp;
+        <span style="color: var(--violet)">6h session</span>
+      </p>
+
+    </div>
+  </div>
+</div>

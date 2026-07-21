@@ -3,3 +3,8 @@ dist/
 .env
 *.log
 uploads/
+
+# per-app
+lic-backend/.env
+lic-backend/logs/
+lic-frontend/.angular/
