@@ -1,50 +1,42 @@
 // src/app/app.routes.ts
-import { Routes }  from '@angular/router';
-import { authGuard, roleGuard } from './core/guards/auth.guard';
+import { Routes } from '@angular/router';
+import { authGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
-  // Default redirect
   { path: '', redirectTo: 'login', pathMatch: 'full' },
 
-  // Public — Login
+  // ── Public ────────────────────────────────────────────────────────────
   {
     path: 'login',
     loadComponent: () =>
       import('./features/auth/login/login.component').then(m => m.LoginComponent),
   },
-
-  // ── Admin (user_type = 1) ─────────────────────────────────────────────
   {
-    path: 'admin',
-    canActivate: [authGuard, roleGuard([1])],
-    loadChildren: () =>
-      import('./features/admin/admin.routes').then(m => m.ADMIN_ROUTES),
+    path: 'forgot-password',
+    loadComponent: () =>
+      import('./features/auth/forgot-password/forgot-password.component').then(m => m.ForgotPasswordComponent),
+  },
+  {
+    path: 'reset',
+    loadComponent: () =>
+      import('./features/auth/reset-password/reset-password.component').then(m => m.ResetPasswordComponent),
   },
 
-  // ── Sub-Admin (user_type = 2) ─────────────────────────────────────────
+  // ── Authenticated shell ───────────────────────────────────────────────
   {
-    path: 'sub-admin',
-    canActivate: [authGuard, roleGuard([2])],
-    loadChildren: () =>
-      import('./features/sub-admin/sub-admin.routes').then(m => m.SUB_ADMIN_ROUTES),
+    path: '',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./shared/layout/shell.component').then(m => m.ShellComponent),
+    children: [
+      {
+        path: 'dashboard',
+        loadComponent: () =>
+          import('./features/dashboard/dashboard.component').then(m => m.DashboardComponent),
+      },
+      // Future phases: customers, reports
+    ],
   },
 
-  // ── Writer (user_type = 3) ────────────────────────────────────────────
-  {
-    path: 'writer',
-    canActivate: [authGuard, roleGuard([3])],
-    loadChildren: () =>
-      import('./features/writer/writer.routes').then(m => m.WRITER_ROUTES),
-  },
-
-  // ── Customer (user_type = 4) ──────────────────────────────────────────
-  {
-    path: 'customer',
-    canActivate: [authGuard, roleGuard([4])],
-    loadChildren: () =>
-      import('./features/customer/customer.routes').then(m => m.CUSTOMER_ROUTES),
-  },
-
-  // Catch-all
   { path: '**', redirectTo: 'login' },
 ];

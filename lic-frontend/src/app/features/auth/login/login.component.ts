@@ -1,55 +1,45 @@
 // src/app/features/auth/login/login.component.ts
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule }              from '@angular/common';
-import { Router, ActivatedRoute }    from '@angular/router';
+import { Router, ActivatedRoute, RouterLink } from '@angular/router';
 import { FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslateModule }           from '@ngx-translate/core';
 import { AuthService }               from '../../../core/services/auth.service';
+import { LanguageToggleComponent }   from '../../../shared/language-toggle/language-toggle.component';
 
 @Component({
   selector:   'app-login',
   standalone: true,
-  imports:    [CommonModule, ReactiveFormsModule, TranslateModule],
+  imports:    [CommonModule, RouterLink, ReactiveFormsModule, TranslateModule, LanguageToggleComponent],
   templateUrl: './login.component.html',
-  styleUrls:   ['./login.component.scss'],
+  styleUrls:   ['../auth-card.scss', './login.component.scss'],
 })
 export class LoginComponent implements OnInit {
-  private fb      = inject(FormBuilder);
-  private auth    = inject(AuthService);
-  private router  = inject(Router);
-  private route   = inject(ActivatedRoute);
-  translate       = inject(TranslateService);
+  private fb     = inject(FormBuilder);
+  private auth   = inject(AuthService);
+  private router = inject(Router);
+  private route  = inject(ActivatedRoute);
 
   form = this.fb.group({
-    phone_no: ['', [Validators.required, Validators.pattern(/^[0-9]{10}$/)]],
-    password: ['', [Validators.required, Validators.minLength(4)]],
+    identifier: ['', [Validators.required]],
+    password:   ['', [Validators.required, Validators.minLength(6)]],
   });
 
   loading        = false;
   errorMsg       = '';
   showPassword   = false;
   sessionExpired = false;
-  currentLang    = 'en';
 
   ngOnInit(): void {
-    // Redirect if already logged in
     if (this.auth.isLoggedIn()) {
-      this.router.navigate([this.auth.getHomeRoute()]);
+      this.router.navigate(['/dashboard']);
       return;
     }
-    // Show session expired message if redirected from 401
-    this.route.queryParams.subscribe(p => {
-      this.sessionExpired = p['reason'] === 'session_expired';
-    });
+    this.sessionExpired = this.route.snapshot.queryParamMap.get('reason') === 'session_expired';
   }
 
-  get phone() { return this.form.get('phone_no')!; }
-  get password() { return this.form.get('password')!; }
-
-  toggleLang(): void {
-    this.currentLang = this.currentLang === 'en' ? 'ta' : 'en';
-    this.translate.use(this.currentLang);
-  }
+  get identifier() { return this.form.get('identifier')!; }
+  get password()   { return this.form.get('password')!; }
 
   onSubmit(): void {
     if (this.form.invalid) { this.form.markAllAsTouched(); return; }
@@ -60,9 +50,7 @@ export class LoginComponent implements OnInit {
     this.auth.login(this.form.value as any).subscribe({
       next: (res) => {
         this.loading = false;
-        if (res.success) {
-          this.router.navigate([res.data.user.home_route]);
-        }
+        if (res.success) this.router.navigate(['/dashboard']);
       },
       error: (err) => {
         this.loading  = false;

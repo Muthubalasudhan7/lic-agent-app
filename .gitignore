@@ -8,3 +8,6 @@ uploads/
 lic-backend/.env
 lic-backend/logs/
 lic-frontend/.angular/
+lic-frontend/dist/
+lic-frontend/build.log
+lic-frontend/install.log

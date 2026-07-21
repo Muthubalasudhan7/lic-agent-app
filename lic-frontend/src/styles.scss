@@ -1,26 +1,58 @@
 /* src/styles.scss — Global styles */
+@use '@angular/material' as mat;
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap');
+
+/* ── Angular Material theme (LIC navy + gold) ─────────────────────────── */
+@include mat.core();
+
+$lic-primary: mat.define-palette(mat.$indigo-palette, 900);
+$lic-accent:  mat.define-palette(mat.$amber-palette, 700);
+$lic-warn:    mat.define-palette(mat.$red-palette);
+
+$lic-theme: mat.define-light-theme((
+  color: (primary: $lic-primary, accent: $lic-accent, warn: $lic-warn),
+  typography: mat.define-typography-config($font-family: "'Inter', 'Noto Sans Tamil', sans-serif"),
+  density: 0,
+));
+
+@include mat.all-component-themes($lic-theme);
+
+/* ── LIC design tokens ────────────────────────────────────────────────── */
+:root {
+  --lic-navy:      #1A2A5E;
+  --lic-navy-700:  #12204d;
+  --lic-navy-050:  #e8ebf5;
+  --lic-gold:      #C99700;
+  --lic-bg:        #F8F7F4;
+  --lic-red:       #DC2626;
+  --lic-green:     #16A34A;
+  --lic-amber:     #D97706;
+
+  /* Status colours */
+  --status-active:   #16A34A;
+  --status-due:      #D97706;
+  --status-overdue:  #DC2626;
+  --status-lapsed:   #6B7280;
+  --status-matured:  #2563EB;
+}
 
 /* ── Reset & Base ─────────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html, body {
-  height:      100%;
+  height: 100%;
   font-family: 'Inter', 'Noto Sans Tamil', sans-serif;
-  font-size:   16px;
-  color:       #111827;
-  background:  #F9FAFB;
+  font-size: 16px;
+  color: #111827;
+  background: var(--lic-bg);
   -webkit-font-smoothing: antialiased;
 }
 
 /* Tamil text — always Noto Sans Tamil */
 .tamil { font-family: 'Noto Sans Tamil', sans-serif; }
 
-/* Scrollbar styling */
-::-webkit-scrollbar       { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: #F3F4F6; }
-::-webkit-scrollbar-thumb { background: #C4B5FD; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #7C3AED; }
-
-/* Angular Material theme import (add after installing packages) */
-/* @import '@angular/material/prebuilt-themes/indigo-pink.css'; */
+/* Scrollbar */
+::-webkit-scrollbar       { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #eef0f4; }
+::-webkit-scrollbar-thumb { background: #b9c0d4; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--lic-navy); }

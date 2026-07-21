@@ -1,11 +1,10 @@
 // src/app/core/guards/auth.guard.ts
 import { inject }        from '@angular/core';
-import { CanActivateFn } from '@angular/router';
-import { Router }        from '@angular/router';
+import { CanActivateFn, Router } from '@angular/router';
 import { AuthService }   from '../services/auth.service';
 
-// Redirects unauthenticated users to /login
-export const authGuard: CanActivateFn = (_route, _state) => {
+// Redirects unauthenticated users to /login.
+export const authGuard: CanActivateFn = () => {
   const auth   = inject(AuthService);
   const router = inject(Router);
 
@@ -15,22 +14,15 @@ export const authGuard: CanActivateFn = (_route, _state) => {
   return false;
 };
 
-// ─────────────────────────────────────────────────────────────────────────────
-// src/app/core/guards/role.guard.ts
-// Usage in routes: canActivate: [authGuard, roleGuard([1, 2])]
-// ─────────────────────────────────────────────────────────────────────────────
-import { CanActivateFn, ActivatedRouteSnapshot } from '@angular/router';
+// Role guard — usage: canActivate: [authGuard, roleGuard(['agent'])].
+// Single-agent app today; reserved for the future 'assistant' role.
+export const roleGuard = (allowedRoles: string[]): CanActivateFn => () => {
+  const auth   = inject(AuthService);
+  const router = inject(Router);
 
-export const roleGuard = (allowedTypes: number[]): CanActivateFn =>
-  (_route: ActivatedRouteSnapshot, _state) => {
-    const auth   = inject(AuthService);
-    const router = inject(Router);
+  const role = auth.getRole();
+  if (role && allowedRoles.includes(role)) return true;
 
-    const userType = auth.getUserType();
-    if (userType !== null && allowedTypes.includes(userType)) return true;
-
-    // Redirect to their correct home if logged in but wrong role
-    const home = auth.getHomeRoute();
-    router.navigate([home]);
-    return false;
-  };
+  router.navigate(['/login']);
+  return false;
+};
