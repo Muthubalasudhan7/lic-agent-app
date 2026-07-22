@@ -35,7 +35,7 @@ export class ShellComponent {
 
   nav = [
     { link: '/dashboard', icon: 'dashboard',   labelKey: 'NAV.DASHBOARD', disabled: false },
-    { link: '/customers', icon: 'group',        labelKey: 'NAV.CUSTOMERS', disabled: true  },
+    { link: '/customers', icon: 'group',        labelKey: 'NAV.CUSTOMERS', disabled: false },
     { link: '/reports',   icon: 'assessment',   labelKey: 'NAV.REPORTS',   disabled: true  },
   ];
 
