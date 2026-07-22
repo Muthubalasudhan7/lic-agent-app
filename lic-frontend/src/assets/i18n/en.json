@@ -1,0 +1,62 @@
+{
+  "APP": {
+    "NAME": "LIC Agent",
+    "TAGLINE": "Customer & Policy Manager"
+  },
+  "NAV": {
+    "DASHBOARD": "Dashboard",
+    "CUSTOMERS": "Customers",
+    "REPORTS": "Reports",
+    "LOGOUT": "Logout"
+  },
+  "LOGIN": {
+    "TITLE": "Welcome back",
+    "SUBTITLE": "Sign in to manage your customers and policies",
+    "IDENTIFIER_LABEL": "Mobile number or Email",
+    "IDENTIFIER_PLACEHOLDER": "Enter mobile number or email",
+    "PASSWORD_LABEL": "Password",
+    "PASSWORD_PLACEHOLDER": "Enter your password",
+    "FORGOT_PASSWORD": "Forgot password?",
+    "SUBMIT": "Sign In",
+    "SESSION_EXPIRED": "Your session expired. Please sign in again.",
+    "FOOTER": "Secure login · 6-hour session"
+  },
+  "FORGOT": {
+    "TITLE": "Reset your password",
+    "SUBTITLE": "Enter your registered email and we will send a reset link",
+    "EMAIL_LABEL": "Email",
+    "EMAIL_PLACEHOLDER": "Enter your registered email",
+    "SUBMIT": "Send reset link",
+    "SENT": "If this email is registered, a reset link has been sent.",
+    "BACK": "Back to sign in"
+  },
+  "RESET": {
+    "TITLE": "Set a new password",
+    "SUBTITLE": "Enter and confirm your new password",
+    "PASSWORD_LABEL": "New password",
+    "CONFIRM_LABEL": "Confirm new password",
+    "SUBMIT": "Update password",
+    "SUCCESS": "Password updated. You can now sign in.",
+    "INVALID_LINK": "This reset link is invalid or has expired.",
+    "BACK": "Back to sign in"
+  },
+  "DASHBOARD": {
+    "TITLE": "Dashboard",
+    "WELCOME": "Welcome",
+    "COMING_SOON": "Your dashboard is coming soon — summary cards and premium due dates will appear here."
+  },
+  "VALIDATION": {
+    "IDENTIFIER_REQUIRED": "Mobile number or email is required",
+    "PASSWORD_REQUIRED": "Password is required (min 6 characters)",
+    "EMAIL_REQUIRED": "Email is required",
+    "EMAIL_INVALID": "Enter a valid email address",
+    "PASSWORD_MIN": "Password must be at least 6 characters",
+    "PASSWORD_MISMATCH": "Passwords do not match"
+  },
+  "COMMON": {
+    "LANGUAGE": "தமிழ்",
+    "LOADING": "Please wait…",
+    "SHOW_PASSWORD": "Show password",
+    "HIDE_PASSWORD": "Hide password"
+  }
+}
