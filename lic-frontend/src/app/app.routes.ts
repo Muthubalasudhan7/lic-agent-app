@@ -34,7 +34,27 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/dashboard/dashboard.component').then(m => m.DashboardComponent),
       },
-      // Future phases: customers, reports
+      {
+        path: 'customers',
+        loadComponent: () =>
+          import('./features/customers/customer-list/customer-list.component').then(m => m.CustomerListComponent),
+      },
+      {
+        path: 'customers/new',
+        loadComponent: () =>
+          import('./features/customers/customer-form/customer-form.component').then(m => m.CustomerFormComponent),
+      },
+      {
+        path: 'customers/:id',
+        loadComponent: () =>
+          import('./features/customers/customer-detail/customer-detail.component').then(m => m.CustomerDetailComponent),
+      },
+      {
+        path: 'customers/:id/edit',
+        loadComponent: () =>
+          import('./features/customers/customer-form/customer-form.component').then(m => m.CustomerFormComponent),
+      },
+      // Future phases: reports
     ],
   },
 

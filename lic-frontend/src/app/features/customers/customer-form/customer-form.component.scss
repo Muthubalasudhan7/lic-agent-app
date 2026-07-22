@@ -1,0 +1,22 @@
+// customer-form.component.scss
+.form-head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.page-title { font-size: 22px; font-weight: 700; color: var(--lic-navy); }
+
+.cust-stepper { background: transparent; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 16px;
+  padding: 8px 0;
+}
+.grid .col-2 { grid-column: 1 / -1; }
+.grid mat-form-field { width: 100%; }
+
+.add-policy-toggle { display: block; margin: 8px 0 12px; font-weight: 600; }
+
+.step-actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; }
+}

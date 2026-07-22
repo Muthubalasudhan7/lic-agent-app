@@ -1,0 +1,200 @@
+<!-- customer-detail.component.html -->
+<div class="detail-head" *ngIf="customer">
+  <button mat-icon-button routerLink="/customers"><mat-icon>arrow_back</mat-icon></button>
+  <h1 class="page-title">{{ customer.full_name }}</h1>
+  <span class="spacer"></span>
+  <button mat-stroked-button color="primary" (click)="edit()">
+    <mat-icon>edit</mat-icon> {{ 'COMMON.EDIT' | translate }}
+  </button>
+</div>
+
+<mat-tab-group *ngIf="customer" animationDuration="150ms">
+  <!-- Personal -->
+  <mat-tab [label]="'DETAIL.TAB_PERSONAL' | translate">
+    <div class="tab-body">
+      <mat-card appearance="outlined"><mat-card-content>
+        <dl class="kv">
+          <dt>{{ 'FORM.MOBILE' | translate }}</dt>   <dd>{{ customer.mobile || ('COMMON.NONE'|translate) }}</dd>
+          <dt>{{ 'FORM.ALT_MOBILE' | translate }}</dt><dd>{{ customer.alt_mobile || ('COMMON.NONE'|translate) }}</dd>
+          <dt>{{ 'FORM.EMAIL' | translate }}</dt>    <dd>{{ customer.email || ('COMMON.NONE'|translate) }}</dd>
+          <dt>{{ 'FORM.DOB' | translate }}</dt>      <dd>{{ customer.dob ? (customer.dob | date:'dd-MM-yyyy') : ('COMMON.NONE'|translate) }}</dd>
+          <dt>{{ 'FORM.GENDER' | translate }}</dt>   <dd>{{ customer.gender || ('COMMON.NONE'|translate) }}</dd>
+          <dt>{{ 'FORM.PAN' | translate }}</dt>      <dd>{{ customer.pan || ('COMMON.NONE'|translate) }}</dd>
+          <dt>{{ 'FORM.AADHAR' | translate }}</dt>   <dd>{{ customer.aadhar || ('COMMON.NONE'|translate) }}</dd>
+          <dt>{{ 'FORM.OCCUPATION' | translate }}</dt><dd>{{ customer.occupation || ('COMMON.NONE'|translate) }}</dd>
+          <dt>{{ 'FORM.VILLAGE' | translate }}</dt>  <dd>{{ customer.village_town || ('COMMON.NONE'|translate) }}</dd>
+          <dt>{{ 'FORM.ADDRESS' | translate }}</dt>  <dd>{{ customer.address || ('COMMON.NONE'|translate) }}</dd>
+        </dl>
+      </mat-card-content></mat-card>
+    </div>
+  </mat-tab>
+
+  <!-- Policies -->
+  <mat-tab [label]="'DETAIL.TAB_POLICIES' | translate">
+    <div class="tab-body">
+      <div class="row-head">
+        <button mat-flat-button color="primary" (click)="showPolicyForm = !showPolicyForm">
+          <mat-icon>{{ showPolicyForm ? 'close' : 'add' }}</mat-icon>
+          {{ 'DETAIL.ADD_POLICY' | translate }}
+        </button>
+      </div>
+
+      <mat-card *ngIf="showPolicyForm" appearance="outlined" class="inline-form">
+        <mat-card-content><form [formGroup]="policyForm" class="grid">
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'FORM.POLICY_NUMBER' | translate }}</mat-label>
+            <input matInput formControlName="policy_number" required />
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'FORM.PLAN_NAME' | translate }}</mat-label>
+            <mat-select formControlName="plan_name">
+              <mat-option *ngFor="let pl of plans" [value]="pl">{{ pl }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'FORM.SUM_ASSURED' | translate }}</mat-label>
+            <input matInput type="number" formControlName="sum_assured" />
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'FORM.PREMIUM' | translate }}</mat-label>
+            <input matInput type="number" formControlName="premium_amount" />
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'FORM.PAYMENT_MODE' | translate }}</mat-label>
+            <mat-select formControlName="payment_mode">
+              <mat-option *ngFor="let m of modes" [value]="m">{{ m }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'FORM.NEXT_DUE' | translate }}</mat-label>
+            <input matInput [matDatepicker]="nd2" formControlName="next_due_date" />
+            <mat-datepicker-toggle matIconSuffix [for]="nd2"></mat-datepicker-toggle>
+            <mat-datepicker #nd2></mat-datepicker>
+          </mat-form-field>
+        </form>
+        <div class="form-actions">
+          <button mat-flat-button color="primary" (click)="savePolicy()">{{ 'COMMON.SAVE' | translate }}</button>
+        </div></mat-card-content>
+      </mat-card>
+
+      <p *ngIf="policies.length === 0" class="muted">{{ 'DETAIL.NO_POLICIES' | translate }}</p>
+
+      <mat-card *ngFor="let p of policies" appearance="outlined" class="policy-card">
+        <mat-card-content>
+          <div class="policy-top">
+            <div>
+              <strong class="pol-no">{{ p.policy_number }}</strong>
+              <span class="pol-plan">{{ p.plan_name || '' }}</span>
+            </div>
+            <app-status-pill [status]="p.status || 'Active'"></app-status-pill>
+          </div>
+          <div class="policy-meta">
+            <span>{{ 'FORM.PREMIUM' | translate }}: ₹{{ p.premium_amount || 0 }} ({{ p.payment_mode || '—' }})</span>
+            <span>{{ 'FORM.SUM_ASSURED' | translate }}: ₹{{ p.sum_assured || 0 }}</span>
+            <span>{{ 'FORM.NEXT_DUE' | translate }}: {{ p.next_due_date ? (p.next_due_date | date:'dd-MM-yyyy') : '—' }}</span>
+          </div>
+          <div class="policy-actions">
+            <button mat-icon-button color="warn" (click)="deletePolicy(p)"><mat-icon>delete</mat-icon></button>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </mat-tab>
+
+  <!-- Payments -->
+  <mat-tab [label]="'DETAIL.TAB_PAYMENTS' | translate">
+    <div class="tab-body">
+      <mat-form-field appearance="outline" class="policy-select" *ngIf="policies.length">
+        <mat-label>{{ 'DETAIL.TAB_POLICIES' | translate }}</mat-label>
+        <mat-select [value]="selectedPolicyId" (valueChange)="selectPolicy($event)">
+          <mat-option *ngFor="let p of policies" [value]="p.id">{{ p.policy_number }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <p *ngIf="policies.length === 0" class="muted">{{ 'DETAIL.SELECT_POLICY' | translate }}</p>
+
+      <ng-container *ngIf="selectedPolicyId">
+        <div class="row-head">
+          <button mat-flat-button color="primary" (click)="showPaymentForm = !showPaymentForm">
+            <mat-icon>{{ showPaymentForm ? 'close' : 'add' }}</mat-icon>
+            {{ 'DETAIL.ADD_PAYMENT' | translate }}
+          </button>
+        </div>
+
+        <mat-card *ngIf="showPaymentForm" appearance="outlined" class="inline-form">
+          <mat-card-content><form [formGroup]="paymentForm" class="grid">
+            <mat-form-field appearance="outline">
+              <mat-label>{{ 'DETAIL.DATE_PAID' | translate }}</mat-label>
+              <input matInput [matDatepicker]="dp" formControlName="date_paid" required />
+              <mat-datepicker-toggle matIconSuffix [for]="dp"></mat-datepicker-toggle>
+              <mat-datepicker #dp></mat-datepicker>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>{{ 'DETAIL.AMOUNT' | translate }}</mat-label>
+              <input matInput type="number" formControlName="amount" required />
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>{{ 'DETAIL.MODE' | translate }}</mat-label>
+              <mat-select formControlName="mode">
+                <mat-option *ngFor="let m of methods" [value]="m">{{ m }}</mat-option>
+              </mat-select>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>{{ 'DETAIL.RECEIPT' | translate }}</mat-label>
+              <input matInput formControlName="receipt_number" />
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>{{ 'DETAIL.LATE_FEE' | translate }}</mat-label>
+              <input matInput type="number" formControlName="late_fee" />
+            </mat-form-field>
+          </form>
+          <div class="form-actions">
+            <button mat-flat-button color="primary" (click)="savePayment()">{{ 'COMMON.SAVE' | translate }}</button>
+          </div></mat-card-content>
+        </mat-card>
+
+        <p *ngIf="payments.length === 0" class="muted">{{ 'DETAIL.NO_PAYMENTS' | translate }}</p>
+
+        <div class="table-wrap" *ngIf="payments.length">
+          <table mat-table [dataSource]="payments">
+            <ng-container matColumnDef="date_paid">
+              <th mat-header-cell *matHeaderCellDef>{{ 'DETAIL.DATE_PAID' | translate }}</th>
+              <td mat-cell *matCellDef="let p">{{ p.date_paid | date:'dd-MM-yyyy' }}</td>
+            </ng-container>
+            <ng-container matColumnDef="amount">
+              <th mat-header-cell *matHeaderCellDef>{{ 'DETAIL.AMOUNT' | translate }}</th>
+              <td mat-cell *matCellDef="let p">₹{{ p.amount }}</td>
+            </ng-container>
+            <ng-container matColumnDef="mode">
+              <th mat-header-cell *matHeaderCellDef>{{ 'DETAIL.MODE' | translate }}</th>
+              <td mat-cell *matCellDef="let p">{{ p.mode || '—' }}</td>
+            </ng-container>
+            <ng-container matColumnDef="receipt_number">
+              <th mat-header-cell *matHeaderCellDef>{{ 'DETAIL.RECEIPT' | translate }}</th>
+              <td mat-cell *matCellDef="let p">{{ p.receipt_number || '—' }}</td>
+            </ng-container>
+            <ng-container matColumnDef="late_fee">
+              <th mat-header-cell *matHeaderCellDef>{{ 'DETAIL.LATE_FEE' | translate }}</th>
+              <td mat-cell *matCellDef="let p">₹{{ p.late_fee || 0 }}</td>
+            </ng-container>
+            <ng-container matColumnDef="actions">
+              <th mat-header-cell *matHeaderCellDef></th>
+              <td mat-cell *matCellDef="let p">
+                <button mat-icon-button color="warn" (click)="deletePayment(p)"><mat-icon>delete</mat-icon></button>
+              </td>
+            </ng-container>
+            <tr mat-header-row *matHeaderRowDef="payCols"></tr>
+            <tr mat-row *matRowDef="let row; columns: payCols"></tr>
+          </table>
+        </div>
+      </ng-container>
+    </div>
+  </mat-tab>
+
+  <!-- Documents (Phase 3 placeholder) -->
+  <mat-tab [label]="'DETAIL.TAB_DOCUMENTS' | translate">
+    <div class="tab-body">
+      <div class="soon"><mat-icon>folder</mat-icon><p>{{ 'DETAIL.DOCS_SOON' | translate }}</p></div>
+    </div>
+  </mat-tab>
+</mat-tab-group>
