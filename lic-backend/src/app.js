@@ -16,8 +16,8 @@ const authRoutes     = require('./modules/auth/auth.routes');
 const customerRoutes = require('./modules/customers/customers.routes');
 const policyRoutes   = require('./modules/policies/policies.routes');
 const paymentRoutes  = require('./modules/payments/payments.routes');
+const documentRoutes = require('./modules/documents/documents.routes');
 // Future phases:
-// const documentRoutes = require('./modules/documents/documents.routes');
 // const dashboardRoutes = require('./modules/dashboard/dashboard.routes');
 
 const app  = express();
@@ -79,6 +79,7 @@ app.use('/api/auth',       apiLimiter, authRoutes);
 app.use('/api/customers',  apiLimiter, customerRoutes);
 app.use('/api/policies',   apiLimiter, policyRoutes);
 app.use('/api/payments',   apiLimiter, paymentRoutes);
+app.use('/api/documents',  apiLimiter, documentRoutes);
 
 // Health check — useful for cPanel + PM2 monitoring
 app.get('/health', (_req, res) => {
