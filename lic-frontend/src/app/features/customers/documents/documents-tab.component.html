@@ -1,0 +1,55 @@
+<!-- documents-tab.component.html -->
+<div class="doc-controls">
+  <mat-form-field appearance="outline" class="type-select">
+    <mat-label>{{ 'DOCS.DOC_TYPE' | translate }}</mat-label>
+    <mat-select [(value)]="docType">
+      <mat-option *ngFor="let t of types" [value]="t">{{ 'DOCS.TYPE.' + t | translate }}</mat-option>
+    </mat-select>
+  </mat-form-field>
+</div>
+
+<label class="dropzone"
+       [class.over]="dragOver()"
+       (dragover)="$event.preventDefault(); dragOver.set(true)"
+       (dragleave)="dragOver.set(false)"
+       (drop)="onDrop($event)">
+  <input type="file" accept="image/jpeg,image/png,application/pdf" hidden (change)="onPick($event)" />
+  <mat-icon>cloud_upload</mat-icon>
+  <span class="drop-main">{{ 'DOCS.DROP' | translate }}</span>
+  <span class="drop-hint">{{ 'DOCS.HINT' | translate }}</span>
+</label>
+
+@if (uploading()) { <mat-progress-bar mode="indeterminate"></mat-progress-bar> }
+
+@if (docs().length === 0) {
+  <p class="muted">{{ 'DOCS.EMPTY' | translate }}</p>
+} @else {
+  <div class="gallery">
+    @for (d of docs(); track d.id) {
+      <div class="doc-card">
+        <div class="thumb">
+          @if (isImage(d) && d.thumb) {
+            <img [src]="d.thumb" [alt]="d.original_name" />
+          } @else {
+            <mat-icon class="file-icon">{{ isImage(d) ? 'image' : 'picture_as_pdf' }}</mat-icon>
+          }
+        </div>
+        <div class="doc-meta">
+          <span class="doc-type">{{ 'DOCS.TYPE.' + d.doc_type | translate }}</span>
+          <span class="doc-name" [title]="d.original_name">{{ d.original_name }}</span>
+          <span class="doc-size">{{ sizeKb(d) }} KB</span>
+        </div>
+        <div class="doc-actions">
+          <button mat-icon-button color="primary" (click)="download(d)"
+                  [attr.aria-label]="'DOCS.DOWNLOAD' | translate">
+            <mat-icon>download</mat-icon>
+          </button>
+          <button mat-icon-button color="warn" (click)="remove(d)"
+                  [attr.aria-label]="'COMMON.DELETE' | translate">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+}

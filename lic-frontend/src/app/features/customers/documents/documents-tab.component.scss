@@ -1,0 +1,40 @@
+// documents-tab.component.scss
+.doc-controls { margin-bottom: 12px; }
+.type-select { width: 100%; max-width: 320px; }
+
+.dropzone {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 6px; text-align: center;
+  border: 2px dashed #c7cdda; border-radius: 12px;
+  padding: 32px 20px; cursor: pointer; color: #6b7280;
+  background: #fff; transition: border-color .15s, background .15s;
+}
+.dropzone:hover, .dropzone.over { border-color: var(--lic-navy); background: var(--lic-navy-050); }
+.dropzone mat-icon { font-size: 40px; width: 40px; height: 40px; color: var(--lic-navy); }
+.drop-main { font-weight: 600; color: #374151; }
+.drop-hint { font-size: 13px; }
+
+.muted { color: #6b7280; padding: 16px 0; }
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px; margin-top: 16px;
+}
+.doc-card {
+  background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.thumb {
+  height: 130px; display: flex; align-items: center; justify-content: center;
+  background: #f3f4f6; overflow: hidden;
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+.file-icon { font-size: 56px; width: 56px; height: 56px; color: #9ca3af; }
+
+.doc-meta { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; }
+.doc-type { font-weight: 700; color: var(--lic-navy); font-size: 14px; }
+.doc-name { font-size: 12px; color: #6b7280; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.doc-size { font-size: 11px; color: #9ca3af; }
+
+.doc-actions { display: flex; justify-content: flex-end; padding: 0 6px 6px; border-top: 1px solid #f3f4f6; }
