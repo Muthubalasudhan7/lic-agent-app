@@ -1,0 +1,58 @@
+<!-- lead-list.component.html -->
+<div class="list-head">
+  <h1 class="page-title">{{ 'LEADS.TITLE' | translate }}</h1>
+  <a mat-flat-button color="primary" routerLink="/leads/new">
+    <mat-icon>person_add_alt</mat-icon> {{ 'LEADS.ADD' | translate }}
+  </a>
+</div>
+
+<div class="filters">
+  <mat-form-field appearance="outline" class="search-field">
+    <mat-icon matPrefix>search</mat-icon>
+    <input matInput [formControl]="search" [placeholder]="'LEADS.SEARCH' | translate" />
+  </mat-form-field>
+  <mat-form-field appearance="outline" class="filter-field">
+    <mat-label>{{ 'LEADS.FILTER_STATUS' | translate }}</mat-label>
+    <mat-select [(value)]="statusFilter" (selectionChange)="load()">
+      <mat-option value="">{{ 'LEADS.ALL' | translate }}</mat-option>
+      <mat-option *ngFor="let s of statuses" [value]="s">{{ 'LEAD_STATUS.' + s | translate }}</mat-option>
+    </mat-select>
+  </mat-form-field>
+</div>
+
+@if (loading) { <mat-progress-bar mode="indeterminate"></mat-progress-bar> }
+
+@if (!loading && leads.length === 0) {
+  <div class="empty">
+    <mat-icon>campaign</mat-icon>
+    <h3>{{ 'LEADS.EMPTY_TITLE' | translate }}</h3>
+    <p>{{ 'LEADS.EMPTY_SUB' | translate }}</p>
+    <a mat-flat-button color="primary" routerLink="/leads/new">
+      <mat-icon>person_add_alt</mat-icon> {{ 'LEADS.ADD' | translate }}
+    </a>
+  </div>
+} @else {
+  <div class="lead-grid">
+    @for (l of leads; track l.id) {
+      <button class="lead-card" (click)="open(l.id!)">
+        <div class="lc-top">
+          <strong class="lc-name">{{ l.name }}</strong>
+          <app-lead-status-pill [status]="l.status || 'New'"></app-lead-status-pill>
+        </div>
+        <div class="lc-sub">
+          <span class="tag">{{ (l.customer_id ? 'LEADS.LINKED' : 'LEADS.NEW_PROSPECT') | translate }}</span>
+          @if (l.mobile) { <span>📱 {{ l.mobile }}</span> }
+        </div>
+        @if (l.purpose) { <div class="lc-purpose">{{ l.purpose }}</div> }
+        <div class="lc-meta">
+          @if (l.next_meet_date) {
+            <span class="meet">📅 {{ 'LEADS.COL_NEXT' | translate }}: {{ l.next_meet_date | date:'dd-MM-yyyy' }}</span>
+          }
+          @if (l.commitment_date) {
+            <span class="commit">🤝 {{ 'LEADS.COL_COMMIT' | translate }}: {{ l.commitment_date | date:'dd-MM-yyyy' }}</span>
+          }
+        </div>
+      </button>
+    }
+  </div>
+}

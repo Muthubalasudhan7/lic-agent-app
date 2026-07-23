@@ -2,6 +2,46 @@
 <h1 class="page-title">{{ 'DASHBOARD.TITLE' | translate }}</h1>
 <p class="welcome">{{ 'DASHBOARD.WELCOME' | translate }}, <strong>{{ user?.name }}</strong> 👋</p>
 
+<!-- Follow-up reminder banner (leads: meetings + commitments) -->
+@if (followUps().count > 0) {
+  <a class="followup-banner" routerLink="/leads">
+    <mat-icon>notifications_active</mat-icon>
+    <span>{{ (followUps().count === 1 ? 'FOLLOWUP.BANNER_ONE' : 'FOLLOWUP.BANNER_MANY')
+             | translate:{ count: followUps().count } }}</span>
+    <mat-icon class="chev">chevron_right</mat-icon>
+  </a>
+}
+
+<!-- People to meet -->
+@if (followUps().count > 0) {
+  <h2 class="section-title">{{ 'FOLLOWUP.TITLE' | translate }}</h2>
+  @for (grp of [
+    { title: 'FOLLOWUP.OVERDUE', items: followUps().overdue, tone: 'overdue' },
+    { title: 'FOLLOWUP.TODAY',   items: followUps().today,   tone: 'today' },
+    { title: 'FOLLOWUP.WEEK',    items: followUps().week,    tone: 'week' }
+  ]; track grp.title) {
+    @if (grp.items.length) {
+      <h3 class="grp-title" [attr.data-tone]="grp.tone">{{ grp.title | translate }} ({{ grp.items.length }})</h3>
+      <div class="due-list">
+        @for (it of grp.items; track it.kind + '-' + (it.meeting_id || it.lead_id)) {
+          <a class="due-row" [routerLink]="['/leads', it.lead_id]">
+            <div class="due-main">
+              <strong>{{ it.name }}</strong>
+              <span class="pol">{{ it.purpose || (it.mobile || '') }}</span>
+            </div>
+            <div class="due-right">
+              <span class="kind" [attr.data-k]="it.kind">
+                {{ (it.kind === 'meeting' ? 'FOLLOWUP.MEETING' : 'FOLLOWUP.COMMITMENT') | translate }}
+              </span>
+              <span class="date">{{ it.date | date:'dd-MM-yyyy' }}</span>
+            </div>
+          </a>
+        }
+      </div>
+    }
+  }
+}
+
 <!-- Summary cards -->
 <div class="cards">
   @for (c of cards; track c.key) {

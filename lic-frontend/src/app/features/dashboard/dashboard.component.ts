@@ -8,6 +8,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { AuthService } from '../../core/services/auth.service';
 import { DashboardService, DashSummary, DueBuckets } from '../../core/services/dashboard.service';
+import { LeadService } from '../../core/services/lead.service';
+import { FollowUps } from '../../core/models/lead.model';
 import { StatusPillComponent } from '../../shared/status-pill/status-pill.component';
 
 @Component({
@@ -21,12 +23,14 @@ import { StatusPillComponent } from '../../shared/status-pill/status-pill.compon
   styleUrls:   ['./dashboard.component.scss'],
 })
 export class DashboardComponent implements OnInit {
-  private dash = inject(DashboardService);
+  private dash  = inject(DashboardService);
+  private leads = inject(LeadService);
   user = inject(AuthService).getUser();
 
   loading = signal(true);
   summary = signal<DashSummary | null>(null);
   due = signal<DueBuckets>({ overdue: [], due_soon: [], upcoming: [] });
+  followUps = signal<FollowUps>({ overdue: [], today: [], week: [], count: 0 });
 
   cards = [
     { key: 'total_customers', labelKey: 'DASH.TOTAL_CUSTOMERS', icon: 'groups',        tone: 'navy' },
@@ -37,6 +41,7 @@ export class DashboardComponent implements OnInit {
 
   ngOnInit(): void {
     this.dash.summary().subscribe(s => this.summary.set(s));
+    this.leads.followUps().subscribe(f => this.followUps.set(f));
     this.dash.due().subscribe({
       next: (d) => { this.due.set(d); this.loading.set(false); },
       error: () => this.loading.set(false),

@@ -1,0 +1,82 @@
+<!-- lead-detail.component.html -->
+<div class="detail-head" *ngIf="lead">
+  <button mat-icon-button routerLink="/leads"><mat-icon>arrow_back</mat-icon></button>
+  <h1 class="page-title">{{ lead.name }}</h1>
+  <app-lead-status-pill [status]="lead.status || 'New'"></app-lead-status-pill>
+  <span class="spacer"></span>
+  <button mat-stroked-button color="primary" (click)="edit()"><mat-icon>edit</mat-icon> {{ 'COMMON.EDIT' | translate }}</button>
+  <button mat-icon-button color="warn" (click)="deleteLead()" [attr.aria-label]="'COMMON.DELETE' | translate"><mat-icon>delete</mat-icon></button>
+</div>
+
+<div class="cols" *ngIf="lead">
+  <!-- Lead info -->
+  <mat-card appearance="outlined" class="info">
+    <mat-card-content>
+      <dl class="kv">
+        <dt>{{ (lead.customer_id ? 'LEADS.LINKED' : 'LEADS.NEW_PROSPECT') | translate }}</dt>
+        <dd>{{ lead.customer_id ? (lead.customer_name || lead.name) : ('COMMON.NONE' | translate) }}
+          <a *ngIf="lead.customer_id" [routerLink]="['/customers', lead.customer_id]" class="link">↗</a>
+        </dd>
+        <dt>{{ 'LEADS.MOBILE' | translate }}</dt><dd>{{ lead.mobile || ('COMMON.NONE' | translate) }}</dd>
+        <dt>{{ 'LEADS.PURPOSE' | translate }}</dt><dd>{{ lead.purpose || ('COMMON.NONE' | translate) }}</dd>
+        <dt>{{ 'LEADS.COMMITMENT' | translate }}</dt>
+        <dd>{{ lead.commitment_date ? (lead.commitment_date | date:'dd-MM-yyyy') : ('COMMON.NONE' | translate) }}</dd>
+        <dt>{{ 'LEADS.NOTES' | translate }}</dt><dd>{{ lead.notes || ('COMMON.NONE' | translate) }}</dd>
+      </dl>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Meetings -->
+  <div class="meetings">
+    <div class="mt-head">
+      <h2>{{ 'LEADS.MEETINGS' | translate }}</h2>
+      <button mat-flat-button color="primary" (click)="showMeetingForm = !showMeetingForm">
+        <mat-icon>{{ showMeetingForm ? 'close' : 'event' }}</mat-icon> {{ 'LEADS.ADD_MEETING' | translate }}
+      </button>
+    </div>
+
+    <mat-card *ngIf="showMeetingForm" appearance="outlined" class="mt-form">
+      <mat-card-content>
+        <form [formGroup]="meetingForm" class="mt-grid">
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'LEADS.MEET_DATE' | translate }}</mat-label>
+            <input matInput [matDatepicker]="dp" formControlName="meet_date" required />
+            <mat-datepicker-toggle matIconSuffix [for]="dp"></mat-datepicker-toggle>
+            <mat-datepicker #dp></mat-datepicker>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'LEADS.MEET_STATUS' | translate }}</mat-label>
+            <mat-select formControlName="status">
+              <mat-option *ngFor="let s of meetingStatuses" [value]="s">{{ 'MEET_STATUS.' + s | translate }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="col-2">
+            <mat-label>{{ 'LEADS.MEET_REMARKS' | translate }}</mat-label>
+            <textarea matInput formControlName="remarks" rows="2"></textarea>
+          </mat-form-field>
+        </form>
+        <button mat-flat-button color="primary" (click)="saveMeeting()">{{ 'LEADS.SAVE_MEETING' | translate }}</button>
+      </mat-card-content>
+    </mat-card>
+
+    <p *ngIf="!lead.meetings?.length" class="muted">{{ 'LEADS.NO_MEETINGS' | translate }}</p>
+
+    <div class="timeline">
+      @for (m of lead.meetings; track m.id) {
+        <mat-card appearance="outlined" class="mt-item">
+          <mat-card-content>
+            <div class="mt-top">
+              <strong>📅 {{ m.meet_date | date:'dd-MM-yyyy' }}</strong>
+              <span class="mstatus" [attr.data-s]="m.status">{{ 'MEET_STATUS.' + m.status | translate }}</span>
+              <span class="spacer"></span>
+              <button mat-icon-button color="warn" (click)="deleteMeeting(m.id!)" [attr.aria-label]="'COMMON.DELETE' | translate">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+            <p *ngIf="m.remarks" class="mt-remarks">{{ m.remarks }}</p>
+          </mat-card-content>
+        </mat-card>
+      }
+    </div>
+  </div>
+</div>

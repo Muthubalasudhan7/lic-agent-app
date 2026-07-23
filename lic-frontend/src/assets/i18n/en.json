@@ -6,8 +6,62 @@
   "NAV": {
     "DASHBOARD": "Dashboard",
     "CUSTOMERS": "Customers",
+    "LEADS": "Leads",
     "REPORTS": "Reports",
     "LOGOUT": "Logout"
+  },
+  "LEADS": {
+    "TITLE": "Leads",
+    "ADD": "Add lead",
+    "SEARCH": "Search by name or mobile",
+    "FILTER_STATUS": "Filter by status",
+    "ALL": "All statuses",
+    "EMPTY_TITLE": "No leads yet",
+    "EMPTY_SUB": "Add a lead to plan who you'll meet next.",
+    "COL_NAME": "Name",
+    "COL_PURPOSE": "Purpose",
+    "COL_STATUS": "Status",
+    "COL_NEXT": "Next meeting",
+    "COL_COMMIT": "Commitment",
+    "LINKED": "Existing customer",
+    "NEW_PROSPECT": "New prospect",
+    "NAME": "Name",
+    "MOBILE": "Mobile",
+    "PURPOSE": "Purpose / interest",
+    "STATUS": "Status",
+    "COMMITMENT": "Commitment date",
+    "COMMITMENT_HINT": "Date the customer promised to decide or pay",
+    "NOTES": "Notes",
+    "LINK_CUSTOMER": "Link an existing customer (optional)",
+    "PICK_CUSTOMER": "Search your customers…",
+    "SAVED": "Lead saved",
+    "DELETED": "Lead deleted",
+    "MEETINGS": "Meetings",
+    "ADD_MEETING": "Add meeting",
+    "MEET_DATE": "Meeting date",
+    "MEET_STATUS": "Status",
+    "MEET_REMARKS": "Remarks",
+    "NO_MEETINGS": "No meetings yet — schedule one.",
+    "SAVE_MEETING": "Save meeting"
+  },
+  "LEAD_STATUS": {
+    "New": "New", "Contacted": "Contacted", "Meeting Scheduled": "Meeting Scheduled",
+    "Met": "Met", "Interested": "Interested", "Converted": "Converted", "Not Interested": "Not Interested"
+  },
+  "MEET_STATUS": {
+    "Planned": "Planned", "Met": "Met", "Postponed": "Postponed", "Cancelled": "Cancelled", "No Show": "No Show"
+  },
+  "FOLLOWUP": {
+    "TITLE": "People to meet",
+    "BANNER_ONE": "You have 1 follow-up due",
+    "BANNER_MANY": "You have {{count}} follow-ups due",
+    "OVERDUE": "Overdue",
+    "TODAY": "Today",
+    "WEEK": "This week",
+    "MEETING": "Meeting",
+    "COMMITMENT": "Commitment",
+    "NONE": "No follow-ups due — you're all caught up! 🎉",
+    "VIEW": "View lead"
   },
   "LOGIN": {
     "TITLE": "Welcome back",
