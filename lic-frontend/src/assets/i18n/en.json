@@ -196,6 +196,11 @@
       "other": "Other"
     }
   },
+  "NOTFOUND": {
+    "TITLE": "Page not found",
+    "SUB": "That page doesn't exist. Let's get you back on track.",
+    "HOME": "Go to Dashboard"
+  },
   "STATUS": {
     "Active": "Active",
     "Due Soon": "Due Soon",

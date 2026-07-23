@@ -51,6 +51,30 @@ html, body {
 /* Tamil text — always Noto Sans Tamil */
 .tamil { font-family: 'Noto Sans Tamil', sans-serif; }
 
+/* Prevent the page body from ever scrolling sideways */
+body { overflow-x: hidden; }
+
+/* Shared page rhythm helpers */
+.page-title { font-size: clamp(20px, 2.4vw, 24px); font-weight: 700; color: var(--lic-navy); }
+
+/* Accessible, visible keyboard focus everywhere (not on mouse click) */
+:focus-visible {
+  outline: 3px solid var(--lic-gold);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+a { color: var(--lic-navy); }
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 /* Scrollbar */
 ::-webkit-scrollbar       { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: #eef0f4; }
