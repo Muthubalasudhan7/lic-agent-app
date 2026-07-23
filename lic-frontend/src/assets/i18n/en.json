@@ -92,7 +92,34 @@
     "COL_ACTIONS": "Actions",
     "EMPTY_TITLE": "No customers yet",
     "EMPTY_SUB": "Add your first customer to get started.",
-    "DELETED": "Customer deleted"
+    "DELETED": "Customer deleted",
+    "FILTER_STATUS": "Filter by status",
+    "ALL_STATUSES": "All statuses",
+    "SORT": "Sort",
+    "SORT_NAME": "Name (A–Z)",
+    "SORT_RECENT": "Recently added",
+    "EXPORT": "Export",
+    "IMPORT": "Import"
+  },
+  "IMPORT": {
+    "TITLE": "Import customers from CSV",
+    "STEP1": "1. Download the template and fill in your records",
+    "TEMPLATE": "Download template",
+    "STEP2": "2. Choose your filled CSV file",
+    "CHOOSE": "Choose CSV file",
+    "IMPORTING": "Importing…",
+    "RESULT": "Imported {{created}}, skipped {{skipped}}.",
+    "ERRORS": "Rows with problems:",
+    "CLOSE": "Close",
+    "DONE": "Done"
+  },
+  "PRINT": {
+    "BUTTON": "Print / Save PDF",
+    "TITLE": "Customer Policy Card",
+    "CUSTOMER": "Customer",
+    "POLICIES": "Policies",
+    "NOMINEE": "Nominee",
+    "GENERATED": "Generated on"
   },
   "FORM": {
     "ADD_TITLE": "Add customer",

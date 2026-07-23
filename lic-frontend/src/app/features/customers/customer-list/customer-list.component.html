@@ -1,15 +1,41 @@
 <!-- customer-list.component.html -->
 <div class="list-head">
   <h1 class="page-title">{{ 'CUSTOMERS.TITLE' | translate }}</h1>
-  <a mat-flat-button color="primary" routerLink="/customers/new">
-    <mat-icon>person_add</mat-icon> {{ 'CUSTOMERS.ADD' | translate }}
-  </a>
+  <div class="head-actions">
+    <button mat-stroked-button (click)="exportCsv()">
+      <mat-icon>file_download</mat-icon> {{ 'CUSTOMERS.EXPORT' | translate }}
+    </button>
+    <button mat-stroked-button (click)="openImport()">
+      <mat-icon>upload_file</mat-icon> {{ 'CUSTOMERS.IMPORT' | translate }}
+    </button>
+    <a mat-flat-button color="primary" routerLink="/customers/new">
+      <mat-icon>person_add</mat-icon> {{ 'CUSTOMERS.ADD' | translate }}
+    </a>
+  </div>
 </div>
 
-<mat-form-field appearance="outline" class="search-field">
-  <mat-icon matPrefix>search</mat-icon>
-  <input matInput [formControl]="search" [placeholder]="'CUSTOMERS.SEARCH' | translate" />
-</mat-form-field>
+<div class="filters">
+  <mat-form-field appearance="outline" class="search-field">
+    <mat-icon matPrefix>search</mat-icon>
+    <input matInput [formControl]="search" [placeholder]="'CUSTOMERS.SEARCH' | translate" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="filter-field">
+    <mat-label>{{ 'CUSTOMERS.FILTER_STATUS' | translate }}</mat-label>
+    <mat-select [(value)]="statusFilter" (selectionChange)="applyFilters()">
+      <mat-option value="">{{ 'CUSTOMERS.ALL_STATUSES' | translate }}</mat-option>
+      <mat-option *ngFor="let s of statuses" [value]="s">{{ 'STATUS.' + s | translate }}</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="filter-field">
+    <mat-label>{{ 'CUSTOMERS.SORT' | translate }}</mat-label>
+    <mat-select [(value)]="sort" (selectionChange)="applyFilters()">
+      <mat-option value="name">{{ 'CUSTOMERS.SORT_NAME' | translate }}</mat-option>
+      <mat-option value="recent">{{ 'CUSTOMERS.SORT_RECENT' | translate }}</mat-option>
+    </mat-select>
+  </mat-form-field>
+</div>
 
 @if (loading) { <mat-progress-bar mode="indeterminate"></mat-progress-bar> }
 
