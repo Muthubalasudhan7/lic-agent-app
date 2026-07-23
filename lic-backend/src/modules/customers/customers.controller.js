@@ -20,8 +20,8 @@ function validateDto(dto) {
 
 async function list(req, res) {
   try {
-    const { q, page, limit } = req.query;
-    const data = await service.list({ ownerId: req.user.id, q, page: page || 1, limit: limit || 20 });
+    const { q, status, sort, page, limit } = req.query;
+    const data = await service.list({ ownerId: req.user.id, q, status, sort, page: page || 1, limit: limit || 20 });
     return ok(res, data);
   } catch (err) {
     logger.error('Customer list error', { error: err.message });

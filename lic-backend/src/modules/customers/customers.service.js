@@ -13,24 +13,36 @@ function pick(dto) {
   return row;
 }
 
-// ── LIST (paginated + optional search) ───────────────────────────────────────
-async function list({ ownerId, q = '', page = 1, limit = 20 }) {
+// ── LIST (paginated + search + status filter + sort) ─────────────────────────
+async function list({ ownerId, q = '', status = '', sort = 'name', page = 1, limit = 20 }) {
   const offset = (Math.max(1, page) - 1) * limit;
   const params = [ownerId];
   let where = 'c.owner_user_id = ? AND c.is_delete = 0';
 
   if (q && q.trim()) {
-    where += ' AND (c.full_name LIKE ? OR c.mobile LIKE ?)';
+    // Search name, mobile, or (any) policy number.
+    where += ` AND (c.full_name LIKE ? OR c.mobile LIKE ?
+                    OR EXISTS (SELECT 1 FROM policies pp
+                               WHERE pp.customer_id = c.id AND pp.is_delete = 0
+                                 AND pp.policy_number LIKE ?))`;
     const like = `%${q.trim()}%`;
-    params.push(like, like);
+    params.push(like, like, like);
   }
+
+  if (status && status.trim()) {
+    where += ` AND EXISTS (SELECT 1 FROM policies ps
+                           WHERE ps.customer_id = c.id AND ps.is_delete = 0 AND ps.status = ?)`;
+    params.push(status.trim());
+  }
+
+  const orderBy = sort === 'recent' ? 'c.created_at DESC' : 'c.full_name ASC';
 
   const [rows] = await pool.query(
     `SELECT c.id, c.full_name, c.mobile, c.village_town, c.occupation,
             (SELECT COUNT(*) FROM policies p WHERE p.customer_id = c.id AND p.is_delete = 0) AS policy_count
      FROM customers c
      WHERE ${where}
-     ORDER BY c.full_name ASC
+     ORDER BY ${orderBy}
      LIMIT ? OFFSET ?`,
     [...params, Number(limit), Number(offset)]
   );
