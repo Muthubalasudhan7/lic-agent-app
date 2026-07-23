@@ -191,10 +191,10 @@
     </div>
   </mat-tab>
 
-  <!-- Documents (Phase 3 placeholder) -->
+  <!-- Documents -->
   <mat-tab [label]="'DETAIL.TAB_DOCUMENTS' | translate">
     <div class="tab-body">
-      <div class="soon"><mat-icon>folder</mat-icon><p>{{ 'DETAIL.DOCS_SOON' | translate }}</p></div>
+      <app-documents-tab [customerId]="id"></app-documents-tab>
     </div>
   </mat-tab>
 </mat-tab-group>

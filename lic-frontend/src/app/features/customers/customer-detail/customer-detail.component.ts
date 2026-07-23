@@ -22,6 +22,7 @@ import { Customer } from '../../../core/models/customer.model';
 import { Policy, PAYMENT_MODES, PLAN_NAMES } from '../../../core/models/policy.model';
 import { Payment, PAYMENT_METHODS } from '../../../core/models/payment.model';
 import { StatusPillComponent } from '../../../shared/status-pill/status-pill.component';
+import { DocumentsTabComponent } from '../documents/documents-tab.component';
 
 @Component({
   selector:   'app-customer-detail',
@@ -30,7 +31,7 @@ import { StatusPillComponent } from '../../../shared/status-pill/status-pill.com
     CommonModule, RouterLink, ReactiveFormsModule, TranslateModule,
     MatTabsModule, MatCardModule, MatButtonModule, MatIconModule,
     MatFormFieldModule, MatInputModule, MatSelectModule, MatDatepickerModule,
-    MatNativeDateModule, MatTableModule, StatusPillComponent,
+    MatNativeDateModule, MatTableModule, StatusPillComponent, DocumentsTabComponent,
   ],
   templateUrl: './customer-detail.component.html',
   styleUrls:   ['./customer-detail.component.scss'],

@@ -138,6 +138,25 @@
     "MODE": "Mode",
     "LATE_FEE": "Late fee"
   },
+  "DOCS": {
+    "UPLOAD": "Upload document",
+    "DROP": "Drag & drop a file here, or click to choose",
+    "HINT": "JPG, PNG or PDF · up to 5 MB",
+    "DOC_TYPE": "Document type",
+    "EMPTY": "No documents uploaded yet.",
+    "DOWNLOAD": "Download",
+    "DELETE_CONFIRM": "Delete this document? This cannot be undone.",
+    "INVALID_TYPE": "Only JPG, PNG or PDF files are allowed.",
+    "TOO_BIG": "File is too large (max 5 MB).",
+    "UPLOADED": "Document uploaded",
+    "TYPE": {
+      "aadhar": "Aadhar card", "pan": "PAN card", "photo": "Photograph",
+      "proposal": "Proposal form", "first_receipt": "First premium receipt",
+      "policy_bond": "Policy bond", "medical": "Medical report",
+      "bank_passbook": "Bank passbook / cheque", "nominee_id": "Nominee ID proof",
+      "other": "Other"
+    }
+  },
   "STATUS": {
     "Active": "Active",
     "Due Soon": "Due Soon",
