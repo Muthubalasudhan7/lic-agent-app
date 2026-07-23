@@ -59,7 +59,26 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/customers/customer-form/customer-form.component').then(m => m.CustomerFormComponent),
       },
-      // Future phases: reports
+      {
+        path: 'leads',
+        loadComponent: () =>
+          import('./features/leads/lead-list/lead-list.component').then(m => m.LeadListComponent),
+      },
+      {
+        path: 'leads/new',
+        loadComponent: () =>
+          import('./features/leads/lead-form/lead-form.component').then(m => m.LeadFormComponent),
+      },
+      {
+        path: 'leads/:id',
+        loadComponent: () =>
+          import('./features/leads/lead-detail/lead-detail.component').then(m => m.LeadDetailComponent),
+      },
+      {
+        path: 'leads/:id/edit',
+        loadComponent: () =>
+          import('./features/leads/lead-form/lead-form.component').then(m => m.LeadFormComponent),
+      },
       {
         path: '**',
         loadComponent: () =>

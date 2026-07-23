@@ -71,7 +71,13 @@
   border-radius: 10px;
 }
 
+.app-sidenav { width: 240px; }
+
 @media (max-width: 720px) {
   .brand-tag { display: none; }
-  .app-content { padding: 16px; }
+  .app-content { padding: 16px 14px; }
+}
+@media (max-width: 420px) {
+  .brand-name { font-size: 15px; }
+  .app-toolbar { padding: 0 4px; }
 }

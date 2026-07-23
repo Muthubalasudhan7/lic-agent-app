@@ -32,7 +32,8 @@
 </mat-toolbar>
 
 <mat-sidenav-container class="app-container">
-  <mat-sidenav [opened]="sidenavOpen()" mode="side" class="app-sidenav">
+  <mat-sidenav [opened]="sidenavOpen()" [mode]="isMobile() ? 'over' : 'side'"
+               (closedStart)="sidenavOpen.set(false)" class="app-sidenav">
     <mat-nav-list>
       @for (item of nav; track item.link) {
         <a mat-list-item

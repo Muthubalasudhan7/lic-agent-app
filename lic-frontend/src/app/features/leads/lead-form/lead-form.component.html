@@ -1,0 +1,64 @@
+<!-- lead-form.component.html -->
+<div class="form-head">
+  <button mat-icon-button (click)="cancel()"><mat-icon>arrow_back</mat-icon></button>
+  <h1 class="page-title">{{ (editId ? 'COMMON.EDIT' : 'LEADS.ADD') | translate }}</h1>
+</div>
+
+<form [formGroup]="form" class="grid">
+  <!-- Link existing customer -->
+  <mat-form-field appearance="outline" class="col-2">
+    <mat-label>{{ 'LEADS.LINK_CUSTOMER' | translate }}</mat-label>
+    <input matInput [formControl]="custSearch" [matAutocomplete]="auto"
+           [placeholder]="'LEADS.PICK_CUSTOMER' | translate" />
+    <button *ngIf="form.value.customer_id" matSuffix mat-icon-button (click)="clearCustomer()" type="button">
+      <mat-icon>close</mat-icon>
+    </button>
+    <mat-autocomplete #auto="matAutocomplete">
+      <mat-option *ngFor="let c of custResults" [value]="c.full_name" (onSelectionChange)="pickCustomer(c)">
+        {{ c.full_name }} <small *ngIf="c.mobile">· {{ c.mobile }}</small>
+      </mat-option>
+    </mat-autocomplete>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>{{ 'LEADS.NAME' | translate }}</mat-label>
+    <input matInput formControlName="name" required />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>{{ 'LEADS.MOBILE' | translate }}</mat-label>
+    <input matInput formControlName="mobile" maxlength="10" inputmode="numeric" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="col-2">
+    <mat-label>{{ 'LEADS.PURPOSE' | translate }}</mat-label>
+    <input matInput formControlName="purpose" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>{{ 'LEADS.STATUS' | translate }}</mat-label>
+    <mat-select formControlName="status">
+      <mat-option *ngFor="let s of statuses" [value]="s">{{ 'LEAD_STATUS.' + s | translate }}</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>{{ 'LEADS.COMMITMENT' | translate }}</mat-label>
+    <input matInput [matDatepicker]="cd" formControlName="commitment_date" />
+    <mat-datepicker-toggle matIconSuffix [for]="cd"></mat-datepicker-toggle>
+    <mat-datepicker #cd></mat-datepicker>
+    <mat-hint>{{ 'LEADS.COMMITMENT_HINT' | translate }}</mat-hint>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="col-2">
+    <mat-label>{{ 'LEADS.NOTES' | translate }}</mat-label>
+    <textarea matInput formControlName="notes" rows="2"></textarea>
+  </mat-form-field>
+</form>
+
+<div class="actions">
+  <button mat-flat-button color="primary" (click)="save()" [disabled]="saving">
+    <mat-icon>save</mat-icon> {{ 'COMMON.SAVE' | translate }}
+  </button>
+  <button mat-button (click)="cancel()">{{ 'COMMON.CANCEL' | translate }}</button>
+</div>

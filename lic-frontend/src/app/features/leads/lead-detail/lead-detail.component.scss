@@ -1,0 +1,35 @@
+// lead-detail.component.scss
+.detail-head { display:flex; align-items:center; gap:10px; margin-bottom:16px; flex-wrap:wrap; }
+.spacer { flex:1 1 auto; }
+
+.cols { display:grid; grid-template-columns:320px 1fr; gap:20px; align-items:start; }
+
+.kv { display:grid; grid-template-columns:1fr; gap:2px 0; }
+.kv dt { color:#6b7280; font-weight:600; font-size:12px; margin-top:8px; }
+.kv dd { color:#111827; }
+.link { text-decoration:none; color:var(--lic-navy); font-weight:700; }
+
+.mt-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; flex-wrap:wrap; }
+.mt-head h2 { font-size:18px; color:var(--lic-navy); font-weight:700; }
+.mt-form { margin-bottom:16px; background:var(--lic-navy-050); }
+.mt-grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:4px 16px; }
+.mt-grid .col-2 { grid-column:1 / -1; }
+.mt-grid mat-form-field { width:100%; }
+
+.muted { color:#6b7280; padding:12px 0; }
+.timeline { display:flex; flex-direction:column; gap:10px; }
+.mt-item { border-left:3px solid var(--lic-navy); }
+.mt-top { display:flex; align-items:center; gap:10px; }
+.mt-remarks { margin-top:6px; color:#4b5563; }
+
+.mstatus { font-size:12px; font-weight:700; border-radius:999px; padding:2px 10px; }
+.mstatus[data-s="Planned"]   { background:#fef3c7; color:#92400e; }
+.mstatus[data-s="Met"]       { background:#dcfce7; color:#166534; }
+.mstatus[data-s="Postponed"] { background:#e0e7ff; color:#3730a3; }
+.mstatus[data-s="Cancelled"] { background:#fee2e2; color:#991b1b; }
+.mstatus[data-s="No Show"]   { background:#f3f4f6; color:#374151; }
+
+@media (max-width:820px) {
+  .cols { grid-template-columns:1fr; }
+  .mt-grid { grid-template-columns:1fr; }
+}
