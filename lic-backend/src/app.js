@@ -27,7 +27,8 @@ const PORT = process.env.PORT || 8080;
 app.use(helmet());
 app.use(compression());
 
-// CORS — allow Angular dev (4200) + production URL
+// CORS — allow Angular dev + production URL
+const isDev = process.env.NODE_ENV !== 'production';
 app.use(cors({
   origin: (origin, callback) => {
     const allowed = [
@@ -35,7 +36,11 @@ app.use(cors({
       process.env.PRODUCTION_URL,      // your cPanel domain in prod
     ].filter(Boolean);
 
-    if (!origin || allowed.includes(origin)) {
+    // In development, accept any localhost/127.0.0.1 origin (ng serve may pick
+    // any port). In production, only the explicit allowlist is honoured.
+    const isLocalhost = origin && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
+
+    if (!origin || allowed.includes(origin) || (isDev && isLocalhost)) {
       callback(null, true);
     } else {
       callback(new Error(`CORS blocked: ${origin}`));
