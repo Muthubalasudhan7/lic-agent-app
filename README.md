@@ -26,7 +26,7 @@ npm install
 cp .env.example .env          # then edit .env (see below)
 npm run migrate               # creates the `lic_agent` DB + all tables
 npm run seed                  # creates the default agent login
-npm run dev                   # starts API on http://localhost:8080
+npm run dev                   # starts API on http://localhost:8090
 ```
 
 Edit `lic-backend/.env` and set at least:
@@ -48,7 +48,7 @@ Default seeded login (change in `.env` before seeding):
 ```bash
 cd lic-frontend
 npm install
-npm start                     # http://localhost:4200 (proxies /api → :8080)
+npm start                     # http://localhost:4200 (proxies /api → :8090)
 ```
 
 ## Verify
