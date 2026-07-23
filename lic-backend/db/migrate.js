@@ -40,6 +40,16 @@ async function run() {
   const sql = fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8');
   await conn.query(sql);
 
+  // Apply incremental migrations in db/migrations/ (sorted, idempotent).
+  const migDir = path.join(__dirname, 'migrations');
+  if (fs.existsSync(migDir)) {
+    const files = fs.readdirSync(migDir).filter(f => f.endsWith('.sql')).sort();
+    for (const f of files) {
+      await conn.query(fs.readFileSync(path.join(migDir, f), 'utf8'));
+      console.log(`Applied migration: ${f}`);
+    }
+  }
+
   const [tables] = await conn.query('SHOW TABLES');
   await conn.end();
 
