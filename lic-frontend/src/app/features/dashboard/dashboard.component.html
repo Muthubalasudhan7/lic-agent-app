@@ -1,0 +1,48 @@
+<!-- dashboard.component.html -->
+<h1 class="page-title">{{ 'DASHBOARD.TITLE' | translate }}</h1>
+<p class="welcome">{{ 'DASHBOARD.WELCOME' | translate }}, <strong>{{ user?.name }}</strong> 👋</p>
+
+<!-- Summary cards -->
+<div class="cards">
+  @for (c of cards; track c.key) {
+    <mat-card class="stat" [attr.data-tone]="c.tone" appearance="outlined">
+      <mat-icon>{{ c.icon }}</mat-icon>
+      <div class="stat-num">{{ count(c.key) }}</div>
+      <div class="stat-label">{{ c.labelKey | translate }}</div>
+    </mat-card>
+  }
+</div>
+
+<!-- Due-date list -->
+<h2 class="section-title">{{ 'DASH.DUE_TITLE' | translate }}</h2>
+
+@if (loading()) {
+  <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+} @else if (nothingDue) {
+  <div class="empty">{{ 'DASH.NONE_DUE' | translate }}</div>
+} @else {
+  @for (grp of [
+    { title: 'DASH.SEC_OVERDUE',  items: due().overdue },
+    { title: 'DASH.SEC_DUE_SOON', items: due().due_soon },
+    { title: 'DASH.SEC_UPCOMING', items: due().upcoming }
+  ]; track grp.title) {
+    @if (grp.items.length) {
+      <h3 class="grp-title">{{ grp.title | translate }} ({{ grp.items.length }})</h3>
+      <div class="due-list">
+        @for (it of grp.items; track it.policy_id) {
+          <a class="due-row" [routerLink]="['/customers', it.customer_id]">
+            <div class="due-main">
+              <strong>{{ it.customer_name }}</strong>
+              <span class="pol">{{ it.policy_number }}</span>
+            </div>
+            <div class="due-right">
+              <span class="amt">₹{{ it.premium_amount || 0 }}</span>
+              <span class="date">{{ 'DASH.DUE_ON' | translate }}: {{ it.next_due_date | date:'dd-MM-yyyy' }}</span>
+              <app-status-pill [status]="it.status"></app-status-pill>
+            </div>
+          </a>
+        }
+      </div>
+    }
+  }
+}
