@@ -45,6 +45,18 @@
     "WELCOME": "Welcome",
     "COMING_SOON": "Your dashboard is coming soon — summary cards and premium due dates will appear here."
   },
+  "DASH": {
+    "TOTAL_CUSTOMERS": "Total Customers",
+    "DUE_THIS_MONTH": "Premiums Due This Month",
+    "OVERDUE": "Overdue Premiums",
+    "MATURING_SOON": "Maturing Soon",
+    "DUE_TITLE": "Premium due dates",
+    "SEC_OVERDUE": "Overdue",
+    "SEC_DUE_SOON": "Due within 7 days",
+    "SEC_UPCOMING": "Upcoming",
+    "NONE_DUE": "Nothing due right now — you're all caught up! 🎉",
+    "DUE_ON": "Due"
+  },
   "VALIDATION": {
     "IDENTIFIER_REQUIRED": "Mobile number or email is required",
     "PASSWORD_REQUIRED": "Password is required (min 6 characters)",

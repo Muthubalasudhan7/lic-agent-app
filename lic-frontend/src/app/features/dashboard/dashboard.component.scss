@@ -1,0 +1,50 @@
+// dashboard.component.scss
+.page-title { font-size: 24px; font-weight: 700; color: var(--lic-navy); margin-bottom: 4px; }
+.welcome { color: #4b5563; margin-bottom: 20px; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px; margin-bottom: 28px;
+}
+.stat {
+  display: flex; flex-direction: column; gap: 4px; padding: 18px 20px;
+  border-left: 4px solid var(--lic-navy);
+}
+.stat mat-icon { font-size: 28px; width: 28px; height: 28px; color: var(--lic-navy); }
+.stat-num { font-size: 34px; font-weight: 800; color: #111827; line-height: 1.1; }
+.stat-label { font-size: 13px; color: #6b7280; font-weight: 600; }
+
+.stat[data-tone="gold"] { border-left-color: var(--lic-gold); }
+.stat[data-tone="gold"] mat-icon { color: var(--lic-gold); }
+.stat[data-tone="red"]  { border-left-color: var(--status-overdue); }
+.stat[data-tone="red"]  mat-icon { color: var(--status-overdue); }
+.stat[data-tone="blue"] { border-left-color: var(--status-matured); }
+.stat[data-tone="blue"] mat-icon { color: var(--status-matured); }
+
+.section-title { font-size: 18px; font-weight: 700; color: var(--lic-navy); margin: 8px 0 12px; }
+.grp-title { font-size: 14px; font-weight: 700; color: #374151; margin: 16px 0 8px; }
+
+.empty {
+  background: #ecfdf5; color: #065f46; border-radius: 12px;
+  padding: 24px; text-align: center; font-weight: 600;
+}
+
+.due-list { display: flex; flex-direction: column; gap: 8px; }
+.due-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: #fff; border: 1px solid #e5e7eb; border-radius: 10px;
+  padding: 12px 16px; text-decoration: none; color: inherit;
+  transition: box-shadow .15s, border-color .15s;
+}
+.due-row:hover { border-color: var(--lic-navy); box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+.due-main { display: flex; flex-direction: column; }
+.due-main .pol { font-size: 13px; color: #6b7280; }
+.due-right { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: flex-end; }
+.due-right .amt { font-weight: 700; color: #111827; }
+.due-right .date { font-size: 13px; color: #6b7280; }
+
+@media (max-width: 560px) {
+  .due-row { flex-direction: column; align-items: flex-start; }
+  .due-right { justify-content: flex-start; }
+}
