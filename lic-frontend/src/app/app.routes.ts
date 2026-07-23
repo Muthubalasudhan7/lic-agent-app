@@ -60,6 +60,11 @@ export const routes: Routes = [
           import('./features/customers/customer-form/customer-form.component').then(m => m.CustomerFormComponent),
       },
       // Future phases: reports
+      {
+        path: '**',
+        loadComponent: () =>
+          import('./features/not-found/not-found.component').then(m => m.NotFoundComponent),
+      },
     ],
   },
 

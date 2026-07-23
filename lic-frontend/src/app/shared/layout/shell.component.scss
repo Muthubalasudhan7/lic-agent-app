@@ -50,6 +50,7 @@
   background: #fff;
 }
 .app-content { padding: 24px; }
+.app-content > * { max-width: 1180px; margin-inline: auto; display: block; }
 
 .active-link {
   background: var(--lic-navy-050);
