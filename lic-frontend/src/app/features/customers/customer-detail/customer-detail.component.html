@@ -3,6 +3,9 @@
   <button mat-icon-button routerLink="/customers"><mat-icon>arrow_back</mat-icon></button>
   <h1 class="page-title">{{ customer.full_name }}</h1>
   <span class="spacer"></span>
+  <a mat-stroked-button [routerLink]="['/customers', id, 'print']">
+    <mat-icon>print</mat-icon> {{ 'PRINT.BUTTON' | translate }}
+  </a>
   <button mat-stroked-button color="primary" (click)="edit()">
     <mat-icon>edit</mat-icon> {{ 'COMMON.EDIT' | translate }}
   </button>

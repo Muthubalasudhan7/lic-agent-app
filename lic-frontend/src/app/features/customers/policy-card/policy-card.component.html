@@ -1,0 +1,67 @@
+<!-- policy-card.component.html -->
+<div class="toolbar no-print">
+  <a mat-button [routerLink]="['/customers', customer?.id]"><mat-icon>arrow_back</mat-icon></a>
+  <button mat-flat-button color="primary" (click)="print()">
+    <mat-icon>print</mat-icon> {{ 'PRINT.BUTTON' | translate }}
+  </button>
+</div>
+
+<div class="sheet" *ngIf="customer">
+  <header class="sheet-head">
+    <div>
+      <div class="brand">LIC {{ 'APP.NAME' | translate }}</div>
+      <div class="agent">{{ agent?.name }} · {{ agent?.mobile }}</div>
+    </div>
+    <div class="doc-title">{{ 'PRINT.TITLE' | translate }}</div>
+  </header>
+
+  <section>
+    <h3>{{ 'PRINT.CUSTOMER' | translate }}</h3>
+    <table class="kv-table">
+      <tr><td>{{ 'FORM.FULL_NAME' | translate }}</td><td>{{ customer.full_name }}</td>
+          <td>{{ 'FORM.MOBILE' | translate }}</td><td>{{ customer.mobile || '—' }}</td></tr>
+      <tr><td>{{ 'FORM.DOB' | translate }}</td><td>{{ customer.dob ? (customer.dob | date:'dd-MM-yyyy') : '—' }}</td>
+          <td>{{ 'FORM.EMAIL' | translate }}</td><td>{{ customer.email || '—' }}</td></tr>
+      <tr><td>{{ 'FORM.PAN' | translate }}</td><td>{{ customer.pan || '—' }}</td>
+          <td>{{ 'FORM.AADHAR' | translate }}</td><td>{{ customer.aadhar || '—' }}</td></tr>
+      <tr><td>{{ 'FORM.VILLAGE' | translate }}</td><td>{{ customer.village_town || '—' }}</td>
+          <td>{{ 'FORM.OCCUPATION' | translate }}</td><td>{{ customer.occupation || '—' }}</td></tr>
+      <tr><td>{{ 'FORM.ADDRESS' | translate }}</td><td colspan="3">{{ customer.address || '—' }}</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h3>{{ 'PRINT.POLICIES' | translate }}</h3>
+    <table class="pol-table">
+      <thead>
+        <tr>
+          <th>{{ 'FORM.POLICY_NUMBER' | translate }}</th>
+          <th>{{ 'FORM.PLAN_NAME' | translate }}</th>
+          <th>{{ 'FORM.SUM_ASSURED' | translate }}</th>
+          <th>{{ 'FORM.PREMIUM' | translate }}</th>
+          <th>{{ 'FORM.PAYMENT_MODE' | translate }}</th>
+          <th>{{ 'FORM.NEXT_DUE' | translate }}</th>
+          <th>{{ 'PRINT.NOMINEE' | translate }}</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of customer.policies">
+          <td>{{ p.policy_number }}</td>
+          <td>{{ p.plan_name || '—' }}</td>
+          <td>₹{{ p.sum_assured || 0 }}</td>
+          <td>₹{{ p.premium_amount || 0 }}</td>
+          <td>{{ p.payment_mode || '—' }}</td>
+          <td>{{ p.next_due_date ? (p.next_due_date | date:'dd-MM-yyyy') : '—' }}</td>
+          <td>{{ p.nominee_name || '—' }}</td>
+          <td>{{ 'STATUS.' + (p.status || 'Active') | translate }}</td>
+        </tr>
+        <tr *ngIf="!customer.policies?.length"><td colspan="8" class="muted">—</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer class="sheet-foot">
+    {{ 'PRINT.GENERATED' | translate }}: {{ today | date:'dd-MM-yyyy HH:mm' }}
+  </footer>
+</div>

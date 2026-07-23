@@ -1,0 +1,40 @@
+<!-- import-dialog.component.html -->
+<h2 mat-dialog-title>{{ 'IMPORT.TITLE' | translate }}</h2>
+
+<mat-dialog-content>
+  @if (!result()) {
+    <p class="step">{{ 'IMPORT.STEP1' | translate }}</p>
+    <button mat-stroked-button color="primary" (click)="template()">
+      <mat-icon>download</mat-icon> {{ 'IMPORT.TEMPLATE' | translate }}
+    </button>
+
+    <p class="step">{{ 'IMPORT.STEP2' | translate }}</p>
+    <label mat-flat-button color="primary" class="file-btn">
+      <mat-icon>upload_file</mat-icon> {{ 'IMPORT.CHOOSE' | translate }}
+      <input type="file" accept=".csv,text/csv" hidden (change)="onPick($event)" />
+    </label>
+
+    @if (busy()) {
+      <p class="busy">{{ 'IMPORT.IMPORTING' | translate }}</p>
+      <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+    }
+  } @else {
+    <p class="result">
+      ✅ {{ 'IMPORT.RESULT' | translate:{ created: result()!.created, skipped: result()!.skipped } }}
+    </p>
+    @if (result()!.errors.length) {
+      <p class="err-title">{{ 'IMPORT.ERRORS' | translate }}</p>
+      <ul class="err-list">
+        @for (e of result()!.errors; track e.row) {
+          <li>Row {{ e.row }}: {{ e.message }}</li>
+        }
+      </ul>
+    }
+  }
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="close()">
+    {{ (result() ? 'IMPORT.DONE' : 'IMPORT.CLOSE') | translate }}
+  </button>
+</mat-dialog-actions>

@@ -18,6 +18,7 @@ const policyRoutes   = require('./modules/policies/policies.routes');
 const paymentRoutes  = require('./modules/payments/payments.routes');
 const documentRoutes = require('./modules/documents/documents.routes');
 const dashboardRoutes = require('./modules/dashboard/dashboard.routes');
+const reportRoutes    = require('./modules/reports/reports.routes');
 
 const app  = express();
 const PORT = process.env.PORT || 8080;
@@ -80,6 +81,7 @@ app.use('/api/policies',   apiLimiter, policyRoutes);
 app.use('/api/payments',   apiLimiter, paymentRoutes);
 app.use('/api/documents',  apiLimiter, documentRoutes);
 app.use('/api/dashboard',  apiLimiter, dashboardRoutes);
+app.use('/api/reports',    apiLimiter, reportRoutes);
 
 // Health check — useful for cPanel + PM2 monitoring
 app.get('/health', (_req, res) => {
