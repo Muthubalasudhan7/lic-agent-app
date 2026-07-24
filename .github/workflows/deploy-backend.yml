@@ -1,0 +1,75 @@
+name: Deploy Backend
+
+# Monorepo: only runs when the backend changes (or manually).
+on:
+  push:
+    branches: [main]
+    paths: ['lic-backend/**', '.github/workflows/deploy-backend.yml']
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: lic-backend
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Build node_modules on the runner (Linux, Node 22 to match .nvmrc).
+      # All deps are pure-JS (bcryptjs, mysql2, multer, ...) so the result runs
+      # as-is on the cPanel server -- no server-side `npm install`, which the
+      # account's process limit (cagefs "Unable to fork") blocks.
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: lic-backend/.nvmrc
+          cache: npm
+          cache-dependency-path: lic-backend/package-lock.json
+
+      - name: Install production dependencies
+        run: npm ci --omit=dev
+
+      - name: Setup SSH key
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.CPANEL_SSH_KEY }}" | tr -d '\r' > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keygen -y -f ~/.ssh/deploy_key > /dev/null && echo "SSH key OK"
+
+      - name: Install lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      # Upload code + node_modules over SFTP (SFTP doesn't fork a shell, so it
+      # works under the process limit). We DO NOT use --delete and we exclude
+      # `uploads/` and `.env`, so live customer documents and server credentials
+      # are never overwritten. Touching tmp/restart.txt reloads Phusion Passenger.
+      - name: Upload + restart via SFTP (lftp)
+        env:
+          DEST: ${{ vars.CPANEL_BACKEND_DIR }}
+          HOST: ${{ secrets.CPANEL_HOST }}
+          USER: ${{ secrets.CPANEL_USER }}
+        run: |
+          PORT="${{ secrets.CPANEL_SSH_PORT }}"; PORT="${PORT:-22}"
+          : > restart.txt
+          lftp -c "
+            set sftp:connect-program 'ssh -a -x -i $HOME/.ssh/deploy_key -p $PORT -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null';
+            set net:max-retries 2;
+            set mirror:parallel-transfer-count 8;
+            open -u '$USER,' sftp://$HOST;
+            mirror -R --verbose --parallel=8 \
+              --exclude '(^|/)\.git(/|\$)' \
+              --exclude '(^|/)\.github(/|\$)' \
+              --exclude '(^|/)\.env\$' \
+              --exclude '(^|/)uploads/' \
+              --exclude '(^|/)logs/' \
+              ./ '$DEST/';
+            mkdir -f '$DEST/tmp';
+            put -O '$DEST/tmp' restart.txt;
+            bye
+          "
+          echo "Backend uploaded and Passenger restart triggered."

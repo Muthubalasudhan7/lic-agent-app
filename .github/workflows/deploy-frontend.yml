@@ -1,0 +1,70 @@
+name: Build & Deploy Frontend
+
+# Monorepo: only runs when the frontend changes (or manually).
+on:
+  push:
+    branches: [main]
+    paths: ['lic-frontend/**', '.github/workflows/deploy-frontend.yml']
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: lic-frontend
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: lic-frontend/.nvmrc
+          cache: npm
+          cache-dependency-path: lic-frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+
+      # Optional: point the built app at a specific API URL without editing code.
+      # Set repo variable API_URL (e.g. https://api.yourdomain.com/api) if your
+      # API lives on a different host/subdomain than the site. If unset, the
+      # committed default in environment.production.ts ('/api', same origin) is used.
+      - name: Set production API URL (optional)
+        if: ${{ vars.API_URL != '' }}
+        run: |
+          node -e "const fs=require('fs');const f='src/environments/environment.production.ts';let s=fs.readFileSync(f,'utf8');s=s.replace(/apiUrl:\s*'[^']*'/,\"apiUrl: '${{ vars.API_URL }}'\");fs.writeFileSync(f,s);console.log(s)"
+
+      - name: Build Angular (production)
+        run: npx ng build --configuration production
+
+      - name: Setup SSH key
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.CPANEL_SSH_KEY }}" | tr -d '\r' > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keygen -y -f ~/.ssh/deploy_key > /dev/null && echo "SSH key OK"
+
+      - name: Install lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      # --delete keeps the docroot exactly matching the fresh build (safe: this
+      # folder holds only static frontend assets, never uploads or server code).
+      - name: Deploy to cPanel via SFTP (lftp mirror)
+        env:
+          DEST: ${{ vars.CPANEL_FRONTEND_DIR }}
+          HOST: ${{ secrets.CPANEL_HOST }}
+          USER: ${{ secrets.CPANEL_USER }}
+        run: |
+          PORT="${{ secrets.CPANEL_SSH_PORT }}"; PORT="${PORT:-22}"
+          lftp -c "
+            set sftp:connect-program 'ssh -a -x -i $HOME/.ssh/deploy_key -p $PORT -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null';
+            open -u '$USER,' sftp://$HOST;
+            mirror -R --delete --verbose dist/lic-frontend/browser/ '$DEST/';
+            bye
+          "
+          echo "Frontend deployed."
