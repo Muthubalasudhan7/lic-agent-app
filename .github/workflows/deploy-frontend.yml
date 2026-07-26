@@ -36,8 +36,10 @@ jobs:
       # committed default in environment.production.ts ('/api', same origin) is used.
       - name: Set production API URL (optional)
         if: ${{ vars.API_URL != '' }}
+        env:
+          API_URL: ${{ vars.API_URL }}
         run: |
-          node -e "const fs=require('fs');const f='src/environments/environment.production.ts';let s=fs.readFileSync(f,'utf8');s=s.replace(/apiUrl:\s*'[^']*'/,\"apiUrl: '${{ vars.API_URL }}'\");fs.writeFileSync(f,s);console.log(s)"
+          node -e "const fs=require('fs');let u=process.env.API_URL.trim();if(!/^https?:\/\//.test(u))u='https://'+u;const f='src/environments/environment.production.ts';let s=fs.readFileSync(f,'utf8');s=s.replace(/apiUrl:\s*'[^']*'/,\"apiUrl: '\"+u+\"'\");fs.writeFileSync(f,s);console.log('apiUrl set to '+u)"
 
       - name: Build Angular (production)
         run: npx ng build --configuration production

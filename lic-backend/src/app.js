@@ -28,24 +28,32 @@ const PORT = process.env.PORT || 8080;
 app.use(helmet());
 app.use(compression());
 
-// CORS — allow Angular dev + production URL
+// CORS — allow the configured frontend origin(s). Matched by HOSTNAME so the
+// scheme (http/https) or a missing scheme in the env value doesn't matter:
+// PRODUCTION_URL=lic.moiaccount.in still matches Origin https://lic.moiaccount.in.
 const isDev = process.env.NODE_ENV !== 'production';
+
+function hostOf(value) {
+  if (!value) return null;
+  try { return new URL(value.includes('://') ? value : `https://${value}`).hostname; }
+  catch { return null; }
+}
+
+const allowedHosts = [
+  process.env.CORS_ORIGIN,
+  process.env.PRODUCTION_URL,
+  process.env.FRONTEND_URL,
+].map(hostOf).filter(Boolean);
+
 app.use(cors({
   origin: (origin, callback) => {
-    const allowed = [
-      process.env.CORS_ORIGIN,         // http://localhost:4200 in dev
-      process.env.PRODUCTION_URL,      // your cPanel domain in prod
-    ].filter(Boolean);
-
-    // In development, accept any localhost/127.0.0.1 origin (ng serve may pick
-    // any port). In production, only the explicit allowlist is honoured.
-    const isLocalhost = origin && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
-
-    if (!origin || allowed.includes(origin) || (isDev && isLocalhost)) {
-      callback(null, true);
-    } else {
-      callback(new Error(`CORS blocked: ${origin}`));
+    if (!origin) return callback(null, true); // same-origin, curl, server-to-server
+    const host = hostOf(origin);
+    const isLocalhost = host === 'localhost' || host === '127.0.0.1';
+    if (allowedHosts.includes(host) || (isDev && isLocalhost)) {
+      return callback(null, true);
     }
+    return callback(new Error(`CORS blocked: ${origin}`));
   },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
