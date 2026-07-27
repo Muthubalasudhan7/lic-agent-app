@@ -55,10 +55,14 @@ jobs:
           USER: ${{ secrets.CPANEL_USER }}
         run: |
           PORT="${{ secrets.CPANEL_SSH_PORT }}"; PORT="${PORT:-22}"
+          # Normalise host: strip any scheme (https://) and path so lftp gets a bare hostname.
+          HOST="${HOST#http://}"; HOST="${HOST#https://}"; HOST="${HOST%%/*}"
+          echo "Connecting to host: $HOST (port $PORT)"
           : > restart.txt
           lftp -c "
             set sftp:connect-program 'ssh -a -x -i $HOME/.ssh/deploy_key -p $PORT -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null';
             set net:max-retries 2;
+            set net:timeout 20;
             set mirror:parallel-transfer-count 8;
             open -u '$USER,' sftp://$HOST;
             mirror -R --verbose --parallel=8 \
